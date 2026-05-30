@@ -3,357 +3,215 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>ПАДЕЖ PRO · 30 Slide Lengkap</title>
+  <title>ПАДЕЖ PRO · 30 Slide (Scroll & Tap)</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       background: radial-gradient(circle at 10% 20%, #1a2e4b, #0f1a2e);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       color: #f0e6d2;
+      min-height: 100vh;
       padding: 20px 16px 40px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-
-    .pdf-container {
-      max-width: 1280px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .header h1 {
-      font-size: 2.4rem;
-      font-weight: 700;
+    .app-header { text-align: center; margin-bottom: 20px; }
+    .app-header h1 {
+      font-size: 2.4rem; font-weight: 700;
       background: linear-gradient(135deg, #f0d78c, #c9a24e);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 4px;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; margin-bottom: 4px;
+    }
+    .app-header p { color: #c9a24e; font-weight: 500; }
+    .mode-switch {
+      display: flex; justify-content: center; gap: 12px; margin: 16px 0 24px; flex-wrap: wrap;
+    }
+    .mode-btn {
+      background: rgba(255,248,240,0.08); backdrop-filter: blur(4px);
+      border: 2px solid rgba(201,162,78,0.5); color: #f0d78c;
+      padding: 10px 24px; border-radius: 30px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .mode-btn.active { background: #c9a24e; color: #1a2e4b; border-color: #c9a24e; box-shadow: 0 6px 15px rgba(201,162,78,0.4); }
+
+    /* Scroll mode */
+    .scroll-container {
+      max-width: 1280px; width: 100%; display: flex; flex-direction: column; gap: 24px;
+    }
+    .slide-card {
+      background: rgba(255,248,240,0.92); backdrop-filter: blur(8px);
+      border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 0 2px #c9a24e inset;
+      border: 2px solid #c9a24e; overflow: hidden;
+    }
+    .slide-card img {
+      width: 100%; height: auto; display: block; aspect-ratio: 1280/714;
+      object-fit: contain; background: #0a1625; border-radius: 14px;
     }
 
-    .header p {
-      color: #c9a24e;
-      font-weight: 500;
+    /* Tap mode */
+    .tap-container {
+      max-width: 1280px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px;
     }
-
-    .slide {
-      background: rgba(255, 248, 240, 0.92);
-      backdrop-filter: blur(8px);
-      border-radius: 16px;
+    .tap-viewer {
+      width: 100%; background: rgba(255,248,240,0.92); border-radius: 16px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 0 2px #c9a24e inset;
-      border: 2px solid #c9a24e;
-      overflow: hidden;
-      transition: transform 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      border: 2px solid #c9a24e; overflow: hidden;
     }
-
-    .slide:hover {
-      transform: scale(1.01);
+    .tap-viewer img {
+      width: 100%; height: auto; aspect-ratio: 1280/714; object-fit: contain;
+      background: #0a1625; display: block; border-radius: 14px;
     }
-
-    /* Link untuk slide kuis */
-    .slide a {
-      display: block;
-      position: relative;
-      width: 100%;
-      text-decoration: none;
-      line-height: 0;
+    .tap-nav {
+      display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap;
     }
-
-    .slide img {
-      width: 100%;
-      height: auto;
-      display: block;
-      aspect-ratio: 1280 / 714;
-      object-fit: contain;
-      background: #0a1625;
-      border-radius: 14px 14px 0 0;
+    .nav-btn {
+      background: rgba(255,248,240,0.08); border: 2px solid #c9a24e; color: #f0d78c;
+      padding: 10px 28px; border-radius: 30px; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
-
-    /* Overlay tombol kuis */
-    .quiz-overlay {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(26, 46, 75, 0.9);
-      color: #f0d78c;
-      padding: 14px 32px;
-      border-radius: 30px;
-      font-weight: 700;
-      font-size: 1.3rem;
-      border: 2px solid #c9a24e;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
-      white-space: nowrap;
-      pointer-events: none;
-      text-align: center;
-      letter-spacing: 0.5px;
-    }
-
-    .slide-label {
-      background: #1a2e4b;
-      color: #f0d78c;
-      text-align: center;
-      padding: 10px 0;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
-      border-radius: 0 0 14px 14px;
-      width: 100%;
-    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-btn:hover:not(:disabled) { background: #c9a24e; color: #1a2e4b; }
+    .counter { font-weight: 600; color: #c9a24e; min-width: 80px; text-align: center; }
 
     .footer {
-      text-align: center;
-      margin-top: 32px;
-      padding: 24px 16px;
-      background: rgba(255, 248, 240, 0.08);
-      backdrop-filter: blur(8px);
-      border-radius: 24px;
-      border: 1px solid rgba(201,162,78,0.3);
+      text-align: center; margin-top: 32px; padding: 24px 16px;
+      background: rgba(255,248,240,0.08); backdrop-filter: blur(8px);
+      border-radius: 24px; border: 1px solid rgba(201,162,78,0.3);
+      max-width: 1280px; width: 100%;
     }
+    .footer a { color: #f0d78c; text-decoration: none; font-weight: 700; background: #1a2e4b; padding: 6px 16px; border-radius: 24px; display: inline-block; margin: 8px 0; }
+    .footer a:hover { background: #c9a24e; color: #1a2e4b; }
+    .copyright { font-size: 0.8rem; opacity: 0.8; margin-top: 10px; }
+    .hidden { display: none !important; }
 
-    .footer p {
-      margin: 6px 0;
-      font-weight: 500;
-    }
-
-    .footer a {
-      color: #f0d78c;
-      text-decoration: none;
-      font-weight: 700;
-      background: #1a2e4b;
-      padding: 6px 16px;
-      border-radius: 24px;
-      display: inline-block;
-      margin: 8px 0;
-      transition: 0.2s;
-    }
-
-    .footer a:hover {
-      background: #c9a24e;
-      color: #1a2e4b;
-    }
-
-    .footer .copyright {
-      font-size: 0.8rem;
-      opacity: 0.8;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 500px) {
-      .header h1 {
-        font-size: 1.8rem;
-      }
-      .quiz-overlay {
-        font-size: 1rem;
-        padding: 10px 20px;
-      }
+    @media (max-width: 600px) {
+      .app-header h1 { font-size: 1.8rem; }
     }
   </style>
 </head>
 <body>
-  <div class="pdf-container">
-    <div class="header">
-      <h1>📚 ПАДЕЖ PRO · 30 Slide</h1>
-      <p>Dari Nominatif sampai Ujian Final. Scroll ke bawah.<br>Slide dengan <strong>▶ Buka Kuis</strong> langsung menuju soal interaktif.</p>
-    </div>
-
-    <!-- Slide 1 - 3 (biasa) -->
-    <div class="slide">
-      <img src="1.jpg" alt="Slide 1 - Pembuka & Profesor Viktor" loading="lazy">
-      <div class="slide-label">Slide 1 · Pembuka & Profesor Viktor</div>
-    </div>
-    <div class="slide">
-      <img src="2.jpg" alt="Slide 2 - Mengenal 6 Padezh & Alasan" loading="lazy">
-      <div class="slide-label">Slide 2 · Mengenal 6 Padezh & Alasan</div>
-    </div>
-    <div class="slide">
-      <img src="3.jpg" alt="Slide 3 - Nominatif – Fungsi & Gender" loading="lazy">
-      <div class="slide-label">Slide 3 · Nominatif – Fungsi & Gender</div>
-    </div>
-
-    <!-- Slide 4 - Launch Quiz Nominatif (TAUTAN KUIS) -->
-    <div class="slide">
-      <a href="https://fzzn8273.github.io/soal-ruskii-padezh/soal.html" target="_blank" rel="noopener">
-        <img src="4.jpg" alt="Slide 4 - Quiz Nominatif" loading="lazy">
-        <div class="quiz-overlay">▶ Buka Kuis Nominatif</div>
-      </a>
-      <div class="slide-label">Slide 4 · Launch Quiz Nominatif</div>
-    </div>
-
-    <!-- Slide 5 - 9 -->
-    <div class="slide">
-      <img src="5.jpg" alt="Slide 5 - Genitif – Logika, Ketiadaan, Kepemilikan" loading="lazy">
-      <div class="slide-label">Slide 5 · Genitif – Logika, Ketiadaan, Kepemilikan</div>
-    </div>
-    <div class="slide">
-      <img src="6.jpg" alt="Slide 6 - Genitif – Aturan per Gender" loading="lazy">
-      <div class="slide-label">Slide 6 · Genitif – Aturan per Gender</div>
-    </div>
-    <div class="slide">
-      <img src="7.jpg" alt="Slide 7 - Genitif – Angka & Jumlah" loading="lazy">
-      <div class="slide-label">Slide 7 · Genitif – Angka & Jumlah</div>
-    </div>
-    <div class="slide">
-      <img src="8.jpg" alt="Slide 8 - Speaking Genitif" loading="lazy">
-      <div class="slide-label">Slide 8 · Speaking Genitif</div>
-    </div>
-    <div class="slide">
-      <img src="9.jpg" alt="Slide 9 - Latihan Genitif" loading="lazy">
-      <div class="slide-label">Slide 9 · Latihan Genitif</div>
-    </div>
-
-    <!-- Slide 10 - Launch Quiz Genitif (TAUTAN KUIS) -->
-    <div class="slide">
-      <a href="https://fzzn8273.github.io/soal-ruskii-padezh/soal.html" target="_blank" rel="noopener">
-        <img src="10.jpg" alt="Slide 10 - Quiz Genitif" loading="lazy">
-        <div class="quiz-overlay">▶ Buka Kuis Genitif</div>
-      </a>
-      <div class="slide-label">Slide 10 · Launch Quiz Genitif</div>
-    </div>
-
-    <!-- Slide 11 - 13 -->
-    <div class="slide">
-      <img src="11.jpg" alt="Slide 11 - Datif – Penerima & Umur" loading="lazy">
-      <div class="slide-label">Slide 11 · Datif – Penerima & Umur</div>
-    </div>
-    <div class="slide">
-      <img src="12.jpg" alt="Slide 12 - Speaking Datif" loading="lazy">
-      <div class="slide-label">Slide 12 · Speaking Datif</div>
-    </div>
-    <div class="slide">
-      <img src="13.jpg" alt="Slide 13 - Latihan Datif" loading="lazy">
-      <div class="slide-label">Slide 13 · Latihan Datif</div>
-    </div>
-
-    <!-- Slide 14 - Launch Quiz Datif (TAUTAN KUIS) -->
-    <div class="slide">
-      <a href="https://fzzn8273.github.io/soal-ruskii-padezh/soal.html" target="_blank" rel="noopener">
-        <img src="14.jpg" alt="Slide 14 - Quiz Datif" loading="lazy">
-        <div class="quiz-overlay">▶ Buka Kuis Datif</div>
-      </a>
-      <div class="slide-label">Slide 14 · Launch Quiz Datif</div>
-    </div>
-
-    <!-- Slide 15 - 17 -->
-    <div class="slide">
-      <img src="15.jpg" alt="Slide 15 - Akusatif – Objek Langsung" loading="lazy">
-      <div class="slide-label">Slide 15 · Akusatif – Objek Langsung</div>
-    </div>
-    <div class="slide">
-      <img src="16.jpg" alt="Slide 16 - Speaking Akusatif" loading="lazy">
-      <div class="slide-label">Slide 16 · Speaking Akusatif</div>
-    </div>
-    <div class="slide">
-      <img src="17.jpg" alt="Slide 17 - Latihan Akusatif" loading="lazy">
-      <div class="slide-label">Slide 17 · Latihan Akusatif</div>
-    </div>
-
-    <!-- Slide 18 - Launch Quiz Akusatif (TAUTAN KUIS) -->
-    <div class="slide">
-      <a href="https://fzzn8273.github.io/soal-ruskii-padezh/soal.html" target="_blank" rel="noopener">
-        <img src="18.jpg" alt="Slide 18 - Quiz Akusatif" loading="lazy">
-        <div class="quiz-overlay">▶ Buka Kuis Akusatif</div>
-      </a>
-      <div class="slide-label">Slide 18 · Launch Quiz Akusatif</div>
-    </div>
-
-    <!-- Slide 19 - 21 -->
-    <div class="slide">
-      <img src="19.jpg" alt="Slide 19 - Instrumental – Alat & Teman" loading="lazy">
-      <div class="slide-label">Slide 19 · Instrumental – Alat & Teman</div>
-    </div>
-    <div class="slide">
-      <img src="20.jpg" alt="Slide 20 - Speaking Instrumental" loading="lazy">
-      <div class="slide-label">Slide 20 · Speaking Instrumental</div>
-    </div>
-    <div class="slide">
-      <img src="21.jpg" alt="Slide 21 - Latihan Instrumental" loading="lazy">
-      <div class="slide-label">Slide 21 · Latihan Instrumental</div>
-    </div>
-
-    <!-- Slide 22 - Launch Quiz Instrumental (TAUTAN KUIS) -->
-    <div class="slide">
-      <a href="https://fzzn8273.github.io/soal-ruskii-padezh/soal.html" target="_blank" rel="noopener">
-        <img src="22.jpg" alt="Slide 22 - Quiz Instrumental" loading="lazy">
-        <div class="quiz-overlay">▶ Buka Kuis Instrumental</div>
-      </a>
-      <div class="slide-label">Slide 22 · Launch Quiz Instrumental</div>
-    </div>
-
-    <!-- Slide 23 - 25 -->
-    <div class="slide">
-      <img src="23.jpg" alt="Slide 23 - Preposisi – Tempat & Topik" loading="lazy">
-      <div class="slide-label">Slide 23 · Preposisi – Tempat & Topik</div>
-    </div>
-    <div class="slide">
-      <img src="24.jpg" alt="Slide 24 - Speaking Preposisi" loading="lazy">
-      <div class="slide-label">Slide 24 · Speaking Preposisi</div>
-    </div>
-    <div class="slide">
-      <img src="25.jpg" alt="Slide 25 - Latihan Preposisi" loading="lazy">
-      <div class="slide-label">Slide 25 · Latihan Preposisi</div>
-    </div>
-
-    <!-- Slide 26 - Launch Quiz Preposisi (TAUTAN KUIS) -->
-    <div class="slide">
-      <a href="https://fzzn8273.github.io/soal-ruskii-padezh/soal.html" target="_blank" rel="noopener">
-        <img src="26.jpg" alt="Slide 26 - Quiz Preposisi" loading="lazy">
-        <div class="quiz-overlay">▶ Buka Kuis Preposisi</div>
-      </a>
-      <div class="slide-label">Slide 26 · Launch Quiz Preposisi</div>
-    </div>
-
-    <!-- Slide 27 - 29 -->
-    <div class="slide">
-      <img src="27.jpg" alt="Slide 27 - Review 6 Pertanyaan Sakti" loading="lazy">
-      <div class="slide-label">Slide 27 · Review 6 Pertanyaan Sakti</div>
-    </div>
-    <div class="slide">
-      <img src="28.jpg" alt="Slide 28 - Dialog Final – Semua Padezh" loading="lazy">
-      <div class="slide-label">Slide 28 · Dialog Final – Semua Padezh</div>
-    </div>
-    <div class="slide">
-      <img src="29.jpg" alt="Slide 29 - Latihan Campur Marathon" loading="lazy">
-      <div class="slide-label">Slide 29 · Latihan Campur Marathon</div>
-    </div>
-
-    <!-- Slide 30 - Ujian Final & Penutup (TAUTAN KUIS) -->
-    <div class="slide">
-      <a href="https://fzzn8273.github.io/soal-ruskii-padezh/soal.html" target="_blank" rel="noopener">
-        <img src="30.jpg" alt="Slide 30 - Ujian Final & Penutup" loading="lazy">
-        <div class="quiz-overlay">▶ Buka Ujian Final</div>
-      </a>
-      <div class="slide-label">Slide 30 · Ujian Final & Penutup</div>
-    </div>
-
-    <!-- Footer Kredit -->
-    <div class="footer">
-      <p>📞 <strong>Kontak & Kredit</strong></p>
-      <a href="https://wa.me/+6287817343826" target="_blank" rel="noopener">
-        💬 WhatsApp +62 878-1734-3826
-      </a>
-      <p>✨ Ide oleh <strong>Fauzan</strong></p>
-      <p class="copyright">
-        © 2026 · Photo Dibuat dengan Gemini AI and some revisions by the creator  · Hak cipta pada creator &amp; Fauzan<br>
-        Materi berdasarkan Сборник упражнений, Часть 1 dan file pembelajaran pribadi
-      </p>
+  <div class="app-header">
+    <h1>📚 ПАДЕЖ PRO · 30 Slide</h1>
+    <p>Mode Scroll: semua gambar. Mode Tap: satu per satu.</p>
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btnScroll">📜 Mode Scroll</button>
+      <button class="mode-btn" id="btnTap">👆 Mode Tap</button>
     </div>
   </div>
+
+  <!-- MODE SCROLL : 30 gambar -->
+  <div id="scrollMode" class="scroll-container"></div>
+
+  <!-- MODE TAP : 1 gambar + navigasi -->
+  <div id="tapMode" class="tap-container hidden">
+    <div class="tap-viewer">
+      <img id="tapImage" src="1.jpg" alt="Slide 1">
+    </div>
+    <div class="tap-nav">
+      <button class="nav-btn" id="prevBtn">◀ Sebelumnya</button>
+      <span class="counter" id="slideCounter">1 / 30</span>
+      <button class="nav-btn" id="nextBtn">Berikutnya ▶</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>📞 <strong>Kontak & Kredit</strong></p>
+    <a href="https://wa.me/+6287817343826" target="_blank" rel="noopener">💬 WhatsApp +62 878-1734-3826</a>
+    <p>✨ Ide oleh <strong>Fauzan</strong></p>
+    <p class="copyright">
+      © 2025 · Dibuat dengan Gemini AI · Hak cipta pada creator &amp; Fauzan<br>
+      Materi berdasarkan Сборник упражнений, Часть 1 dan file pembelajaran pribadi
+    </p>
+  </div>
+
+  <script>
+    (function() {
+      const TOTAL = 30;
+      const scrollContainer = document.getElementById('scrollMode');
+      const tapContainer = document.getElementById('tapMode');
+      const btnScroll = document.getElementById('btnScroll');
+      const btnTap = document.getElementById('btnTap');
+      const tapImg = document.getElementById('tapImage');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('slideCounter');
+
+      let idx = 0; // 0 = 1.jpg
+
+      // Bangun mode scroll: 30 gambar
+      function buildScroll() {
+        scrollContainer.innerHTML = '';
+        for (let i = 1; i <= TOTAL; i++) {
+          const card = document.createElement('div');
+          card.className = 'slide-card';
+          const img = document.createElement('img');
+          img.src = `${i}.jpg`;
+          img.alt = `Slide ${i}`;
+          img.loading = 'lazy';
+          card.appendChild(img);
+          scrollContainer.appendChild(card);
+        }
+      }
+
+      // Update tampilan tap
+      function updateTap() {
+        const num = idx + 1;
+        tapImg.src = `${num}.jpg`;
+        tapImg.alt = `Slide ${num}`;
+        counter.textContent = `${num} / ${TOTAL}`;
+        prevBtn.disabled = (idx === 0);
+        nextBtn.disabled = (idx === TOTAL - 1);
+      }
+
+      // Pindah mode
+      function setMode(mode) {
+        if (mode === 'scroll') {
+          scrollContainer.classList.remove('hidden');
+          tapContainer.classList.add('hidden');
+          btnScroll.classList.add('active');
+          btnTap.classList.remove('active');
+          localStorage.setItem('padezhMode', 'scroll');
+        } else {
+          scrollContainer.classList.add('hidden');
+          tapContainer.classList.remove('hidden');
+          btnScroll.classList.remove('active');
+          btnTap.classList.add('active');
+          localStorage.setItem('padezhMode', 'tap');
+          updateTap();
+        }
+      }
+
+      btnScroll.addEventListener('click', () => setMode('scroll'));
+      btnTap.addEventListener('click', () => setMode('tap'));
+
+      prevBtn.addEventListener('click', () => {
+        if (idx > 0) { idx--; updateTap(); }
+      });
+      nextBtn.addEventListener('click', () => {
+        if (idx < TOTAL - 1) { idx++; updateTap(); }
+      });
+
+      // Keyboard
+      document.addEventListener('keydown', (e) => {
+        if (tapContainer.classList.contains('hidden')) return;
+        if (e.key === 'ArrowLeft' && idx > 0) { idx--; updateTap(); }
+        else if (e.key === 'ArrowRight' && idx < TOTAL - 1) { idx++; updateTap(); }
+      });
+
+      // Swipe
+      let touchX = 0;
+      tapContainer.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].screenX; });
+      tapContainer.addEventListener('touchend', (e) => {
+        if (tapContainer.classList.contains('hidden')) return;
+        const diff = e.changedTouches[0].screenX - touchX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0 && idx > 0) { idx--; updateTap(); }
+          else if (diff < 0 && idx < TOTAL - 1) { idx++; updateTap(); }
+        }
+      });
+
+      buildScroll();
+      setMode(localStorage.getItem('padezhMode') || 'scroll');
+    })();
+  </script>
 </body>
 </html>
